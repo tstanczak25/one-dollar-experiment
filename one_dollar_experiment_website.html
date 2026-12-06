@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The One Dollar Experiment explores how small voluntary contributions can add up to support a future in medicine.">
+  <meta name="theme-color" content="#101e2d">
+  <title>The One Dollar Experiment</title>
+  <style>
+    :root {
+      --navy:#101e2d; --ink:#172333; --muted:#687586; --line:#e5e9ee;
+      --paper:#f6f8fa; --white:#fff; --accent:#b9e2d0; --accent-ink:#174b3a;
+      --max:1080px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(var(--max), calc(100% - 40px)); margin:auto; }
+    header { background:var(--navy); color:white; }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 0; }
+    .brand { font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    nav a { color:#dbe4ec; text-decoration:none; font-size:14px; margin-left:22px; }
+    nav a:hover { color:white; }
+    .hero { padding:78px 0 86px; display:grid; grid-template-columns:1.2fr .8fr; gap:56px; align-items:center; }
+    .eyebrow { color:#b9e2d0; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { font-size:clamp(42px,6vw,70px); line-height:1.02; letter-spacing:-.055em; margin:18px 0 22px; max-width:720px; }
+    .hero p { color:#d3dce5; font-size:18px; max-width:620px; margin:0 0 28px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-weight:800; text-decoration:none; border:0; cursor:pointer; font-size:15px; }
+    .button:hover { filter:brightness(.96); }
+    .hero-note { color:#aebdca; font-size:12px; margin-top:15px; }
+    .goal-card { background:white; color:var(--ink); border-radius:22px; padding:30px; box-shadow:0 20px 60px #0002; }
+    .goal-card .label { color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .goal { font-size:48px; letter-spacing:-.05em; line-height:1.1; font-weight:800; margin:9px 0 5px; }
+    .raised { color:var(--muted); font-size:14px; }
+    .bar { height:9px; background:#edf1f4; border-radius:99px; overflow:hidden; margin:22px 0 9px; }
+    .bar > span { display:block; height:100%; width:0%; background:#36856a; border-radius:99px; }
+    .progress-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+    main { padding:70px 0; }
+    .section-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:start; }
+    h2 { font-size:32px; line-height:1.15; letter-spacing:-.035em; margin:0 0 16px; }
+    .lead { color:#455365; font-size:18px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:18px; padding:27px; }
+    .panel h3 { margin:0 0 10px; font-size:19px; }
+    .small { font-size:13px; color:var(--muted); }
+    .steps { display:grid; gap:18px; margin-top:24px; }
+    .step { display:grid; grid-template-columns:36px 1fr; gap:14px; }
+    .number { width:36px; height:36px; border-radius:50%; background:#e7f3ed; color:#245c47; display:grid; place-items:center; font-weight:800; }
+    .step strong { display:block; margin-bottom:3px; }
+    .donate { background:#edf3f0; border-top:1px solid #dce8e1; border-bottom:1px solid #dce8e1; }
+    .donate-inner { padding:64px 0; display:grid; grid-template-columns:1fr .8fr; gap:50px; align-items:center; }
+    .donate-box { background:white; border:1px solid #dfe8e2; border-radius:18px; padding:26px; }
+    .donate-box .button { width:100%; }
+    .amounts { display:flex; flex-wrap:wrap; gap:9px; margin:18px 0; }
+    .amounts span { border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-weight:700; font-size:14px; background:#fff; }
+    .notice { padding:15px 17px; border-left:3px solid #7aa88f; background:#f5f8f6; color:#526356; font-size:13px; border-radius:0 9px 9px 0; }
+    .transparency { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:28px; }
+    .transparency .panel { padding:22px; }
+    footer { background:var(--navy); color:#d3dce5; padding:35px 0; font-size:13px; }
+    footer a { color:white; }
+    .footer-row { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    @media(max-width:760px) {
+      .hero,.section-grid,.donate-inner,.transparency { grid-template-columns:1fr; }
+      .hero { padding:55px 0 65px; gap:35px; }
+      nav { align-items:flex-start; flex-direction:column; }
+      nav a { margin:0 16px 0 0; }
+      main { padding:55px 0; }
+      .donate-inner { padding:55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <div class="brand">The One Dollar Experiment</div>
+        <div>
+          <a href="#experiment">The experiment</a>
+          <a href="#contribute">Contribute</a>
+          <a href="#transparency">Transparency</a>
+        </div>
+      </nav>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">A small contribution. A shared possibility.</div>
+          <h1>Can one dollar make a difference?</h1>
+          <p>A social experiment exploring generosity and collective action, while raising support for a future in medicine.</p>
+          <a class="button" href="#contribute">Learn how to contribute <span aria-hidden="true">→</span></a>
+          <div class="hero-note">Participation is voluntary. No contribution is expected.</div>
+        </div>
+        <aside class="goal-card" aria-label="Fundraising progress">
+          <div class="label">Fundraising goal</div>
+          <div class="goal" id="goal">$500,000</div>
+          <div class="raised"><strong id="raised">$0</strong> raised so far</div>
+          <div class="bar"><span id="progress"></span></div>
+          <div class="progress-meta"><span id="percent">0% of goal</span><span>Goal: $500,000</span></div>
+          <p class="small" style="margin:20px 0 0">Progress is updated by the campaign organizer using confirmed payment records.</p>
+        </aside>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap section-grid" id="experiment">
+      <section>
+        <div class="eyebrow" style="color:#36856a">The experiment</div>
+        <h2>Small acts can add up.</h2>
+        <p class="lead">The question is simple: what can happen when many people choose to make a small contribution toward one person's educational goal?</p>
+        <p>This project explores voluntary generosity and the collective impact of small contributions. The educational ambition behind it is to pursue a future career as an anesthesiologist.</p>
+        <p>There is no pressure to participate, and donating is not required to read about or follow the experiment.</p>
+      </section>
+      <aside class="panel">
+        <h3>What participation means</h3>
+        <div class="steps">
+          <div class="step"><div class="number">1</div><div><strong>Read the purpose</strong><span class="small">Understand the educational goal and how funds are intended to be used.</span></div></div>
+          <div class="step"><div class="number">2</div><div><strong>Choose freely</strong><span class="small">If you wish, contribute an amount that is comfortable for you. There is no required amount.</span></div></div>
+          <div class="step"><div class="number">3</div><div><strong>View public updates</strong><span class="small">Follow aggregate fundraising totals and experiment updates as they are published.</span></div></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="donate" id="contribute">
+    <div class="wrap donate-inner">
+      <div>
+        <div class="eyebrow" style="color:#36856a">Contribute</div>
+        <h2>Every contribution is voluntary.</h2>
+        <p class="lead">If you choose to support this educational goal, you can select an amount on the secure payment page.</p>
+        <p class="small">Please contribute only if it is right for you. You do not need to donate to participate in the experiment or view its results.</p>
+      </div>
+      <div class="donate-box">
+        <h3>Support future education</h3>
+        <div class="amounts" aria-label="Example contribution amounts">
+          <span>$1</span><span>$5</span><span>$10</span><span>$20</span><span>Choose your amount</span>
+        </div>
+        <a class="button" id="checkout" href="#" rel="noopener">Continue to secure checkout →</a>
+        <p class="small" style="margin:14px 0 0">Checkout is hosted by the payment provider. This website does not collect or store card numbers.</p>
+        <div class="notice" style="margin-top:18px" id="checkout-note">Donations are not open yet. The campaign organizer must connect and test the adult-managed payment account before this button is activated.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="transparency" style="padding-top:68px;padding-bottom:72px">
+    <div class="eyebrow" style="color:#36856a">Transparency</div>
+    <h2>Clear purpose. Clear reporting.</h2>
+    <div class="transparency">
+      <div class="panel">
+        <h3>Intended use of funds</h3>
+        <p class="small">Contributions are intended to support future educational expenses related to the goal of becoming an anesthesiologist. Before accepting donations, the adult campaign organizer must publish the exact plan for holding and using funds, including what will happen to any amount not needed for education.</p>
+      </div>
+      <div class="panel">
+        <h3>Privacy and experiment data</h3>
+        <p class="small">This starter website does not use visitor analytics, track email opens, or record individual non-donor responses. Public updates should use aggregate totals only. Any additional collection of identifiable responses should be explained in advance and require clear consent.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:22px">Campaign organizer: [Adult organizer's name or organization]. Contact: [Campaign contact email]. Replace these placeholders and publish the full funds-use plan before sharing the website or accepting contributions.</p>
+  </section>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>© <span id="year"></span> The One Dollar Experiment</div>
+      <div>Voluntary participation · Transparent reporting · Secure hosted checkout</div>
+    </div>
+  </footer>
+
+  <script>
+    // SETUP: Your parent/guardian should create and verify the payment account.
+    // Create a hosted "customer chooses what to pay" payment link, then paste it below.
+    const PAYMENT_LINK = ""; // Example format: https://buy.stripe.com/your-live-link
+
+    // SETUP: Update this only from confirmed payment records.
+    const CONFIRMED_RAISED_USD = 0;
+    const GOAL_USD = 500000;
+
+    const money = value => new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", maximumFractionDigits: 0
+    }).format(value);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("raised").textContent = money(CONFIRMED_RAISED_USD);
+    document.getElementById("goal").textContent = money(GOAL_USD);
+    const pct = Math.min(100, Math.max(0, CONFIRMED_RAISED_USD / GOAL_USD * 100));
+    document.getElementById("progress").style.width = pct + "%";
+    document.getElementById("percent").textContent = pct.toFixed(2) + "% of goal";
+
+    const checkout = document.getElementById("checkout");
+    const note = document.getElementById("checkout-note");
+    if (PAYMENT_LINK.trim()) {
+      checkout.href = PAYMENT_LINK;
+      checkout.target = "_blank";
+      note.textContent = "You will continue to the payment provider's secure hosted checkout. Review the campaign's funds-use details before contributing.";
+    } else {
+      checkout.addEventListener("click", event => {
+        event.preventDefault();
+        alert("Donations are not open yet. The campaign organizer must first connect the verified adult-managed payment link.");
+      });
+    }
+  </script>
+</body>
+</html>
